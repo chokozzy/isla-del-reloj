@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10343b">
+  <title>La Isla del Reloj · Aventura de inglés</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="juego.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span aria-hidden="true">✦</span> Tripulación Brújula</div>
+    <button id="guide-open" class="guide-button" type="button">Guía de inglés</button>
+  </header>
+  <main>
+    <section id="welcome" class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">Aventura de inglés · A2</p>
+        <h1 id="title">La Isla<br> del Reloj</h1>
+        <p>¡Capitán, tenemos un mapa! Resuelve 9 pistas en inglés y descubre qué esconde el cofre esta vez.</p>
+        <button id="start" class="primary" type="button">¡A navegar! <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="cover" role="img" aria-label="Un velero pirata se acerca a una isla tropical con una cascada"></div>
+    </section>
+
+    <section id="game" hidden aria-labelledby="question-title">
+      <div class="island-banner">
+        <div>
+          <p id="stage" class="eyebrow"></p>
+          <h1 id="place"></h1>
+        </div>
+        <p id="count"></p>
+      </div>
+      <ol id="route" class="route" aria-label="Progreso de las nueve pistas"></ol>
+      <article class="card">
+        <h2 id="question-title" tabindex="-1"></h2>
+        <p id="challenge" class="challenge" lang="en"></p>
+        <div id="clock" class="clock" role="img" hidden>
+          <span class="twelve">12</span><span class="three">3</span>
+          <span class="six">6</span><span class="nine">9</span>
+          <span id="hour-hand" class="hand hour"></span>
+          <span id="minute-hand" class="hand minute"></span>
+          <span class="pin"></span>
+        </div>
+        <form id="answer-form">
+          <div id="choices" class="choices"></div>
+          <div id="entry" hidden>
+            <label for="answer">Tu respuesta</label>
+            <input id="answer" lang="en" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+            <button id="check" class="primary" type="submit">Comprobar</button>
+          </div>
+        </form>
+        <div class="actions">
+          <button id="hint-button" class="secondary" type="button" aria-controls="hint" aria-expanded="false">Ver ayuda</button>
+          <button id="show-answer" class="secondary" type="button" hidden>Ver respuesta</button>
+          <button id="next" class="primary" type="button" hidden></button>
+        </div>
+        <p id="hint" class="hint" hidden></p>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section id="finish" class="finish" hidden aria-labelledby="finish-title">
+      <div class="finish-icon" id="treasure-icon" aria-hidden="true"></div>
+      <p class="eyebrow">¡Cofre abierto!</p>
+      <h1 id="finish-title" tabindex="-1"></h1>
+      <p id="score"></p>
+      <button id="replay" class="primary" type="button">Buscar otro tesoro <span aria-hidden="true">→</span></button>
+      <details id="review">
+        <summary>Ver bitácora de respuestas</summary>
+        <ol id="review-list"></ol>
+      </details>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">Guía de inglés</h2>
+      <form method="dialog"><button type="submit" class="secondary">Cerrar</button></form>
+    </div>
+    <h3 lang="en">Going to</h3>
+    <p>Para hablar de planes y predicciones. Usa <b lang="en">am</b> con <b lang="en">I</b>, <b lang="en">is</b> con <b lang="en">he, she, it</b> y <b lang="en">are</b> con <b lang="en">you, we, they</b>.</p>
+    <ul>
+      <li>Afirmación · <span lang="en">She is going to sail.</span></li>
+      <li>Negación · <span lang="en">She is not going to sail.</span></li>
+      <li>Pregunta · <span lang="en">Is she going to sail?</span></li>
+    </ul>
+    <h3>La hora</h3>
+    <ul>
+      <li>3:00 · <span lang="en">three o’clock</span></li>
+      <li>3:10 · <span lang="en">ten past three</span></li>
+      <li>3:15 · <span lang="en">quarter past three</span></li>
+      <li>3:30 · <span lang="en">half past three</span></li>
+      <li>3:45 · <span lang="en">quarter to four</span></li>
+      <li>3:50 · <span lang="en">ten to four</span></li>
+    </ul>
+    <p>Con <b lang="en">past</b> cuentas desde la hora que pasó. Con <b lang="en">to</b> cuentas lo que falta para la hora siguiente.</p>
+    <h3>Planes con hora</h3>
+    <p>Usa <b lang="en">at</b> antes de la hora. <span lang="en">We are going to sail at half past three.</span></p>
+  </dialog>
+</body>
+</html>
